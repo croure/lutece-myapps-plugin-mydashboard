@@ -1,6 +1,7 @@
 -- liquibase formatted sql
 -- changeset mydashboard:create_db_mydashboard.sql
 -- preconditions onFail:MARK_RAN onError:WARN
+-- precondition-sql-check expectedResult:1 SELECT COUNT(*) FROM mydashboard_configuration WHERE 1 = 0
 DROP TABLE IF EXISTS mydashboard_configuration;
 CREATE TABLE mydashboard_configuration (
 	my_dashboard_component_id VARCHAR(50) NOT NULL,
